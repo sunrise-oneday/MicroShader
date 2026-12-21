@@ -1,89 +1,19 @@
-# ─────────────────────────────────────────────────────────────
-#  构建产物
-# ─────────────────────────────────────────────────────────────
 [Bb]in/
 [Oo]bj/
 *.user
 *.suo
 .vs/
-
-# Native AOT / 发布产物
 publish/
 pub/
-
-# ─────────────────────────────────────────────────────────────
-#  本机工作区残留（不进库）
-# ─────────────────────────────────────────────────────────────
-/.alma-snapshots
-/.dsh
-/.tmpmono
-/.cacheV
-/_forensics
-/.local/
-
-# ─────────────────────────────────────────────────────────────
-#  设计资料与一次性技术探针（体积大，按需另行归档）
-# ─────────────────────────────────────────────────────────────
-DetailDesign/
-# probes/* 而非 probes/：目录级忽略会让下面的 ! 例外失效
-probes/*
-# 11B 真机验收脚本是交付的一部分，必须入库（干净 checkout 可复验）
-!probes/11b-bridge-smoke.mjs
-# LSP 级探针（可复跑，无硬编码路径；目标文件取 tests/Fixtures/ 下的样本）
-!probes/probe.mjs
-!probes/ab.mjs
-!probes/links.mjs
-# 折叠范围探针（参数化：exe / 目标文件 / 工程根）
-!probes/folding.mjs
-# URP 补全五场景探针（参数化：exe / 工程根 / Shaders 目录）
-!probes/urp-completion.mjs
-# 桥接重连回归探针（mock Unity 端，判据 = 运行期连接数必须为 1）
-!probes/bridge-reconnect.mjs
-# 工程根场景探针（工作区=装着多个工程的父目录；判据 = 无拓扑误报且真的编译了）
-!probes/project-root.mjs
-# 杀软拦截绕行探针（自检 exe 被按文件信誉拦后用改名副本跑；参数化无硬编码）
-!probes/run-selftest-avsafe.ps1
-# 延迟与稳态内存 A/B 探针（参数化：exe / 语料 / 轮数）
-!probes/perf-latency.mjs
-# compute 自检语料：MicroShader.SelfTest.csproj 通过 ..\..\probes\*.compute 引入，
-# 不入库会让干净 checkout 的 Compute* 套件集体报「找不到语料」。
-!probes/*.compute
-
-
-# ─────────────────────────────────────────────────────────────
-#  自检产物
-# ─────────────────────────────────────────────────────────────
+/dist/
+*.vsix
+*.sublime-package
 TestResults/
 *.trx
-
-# 与上面 DetailDesign/ 同属「不入库」的设计资料，集中列出便于查看
-高性能技术参考目录.md
-工具整体设计文档.md
-
-# ─────────────────────────────────────────────────────────────
-#  DXC 官方资产（30.56 MB 二进制不入库；哈希清单与许可证保留，便于按需重新获取）
-# ─────────────────────────────────────────────────────────────
 third_party/dxc/**/bin/
 third_party/dxc/**/*.dll
-
-# ─────────────────────────────────────────────────────────────
-#  VS Code 扩展（11A）：源码入库；npm 产物、bundle 与交付二进制不入库
-#  （打包脚本 scripts/package-vsix.ps1 会从 dist/stg/bin 重新拷入）
-# ─────────────────────────────────────────────────────────────
 client/vscode/node_modules/
 client/vscode/dist/
 client/vscode/bin/
-/dist/
-*.vsix
-
-# ─────────────────────────────────────────────────────────────
-#  工作区本地物料（2026-10-01 定性）：不入库，原地保留
-#  BuildingShaderTool/ 是独立的 bst 工程（未被 MicroShader.sln 引用）
-#  .tmparch/ 是架构探针的临时脚本与假工程
-# ─────────────────────────────────────────────────────────────
-/BuildingShaderTool/
-/.tmparch/
-.alma-snapshots
-
-# 工作区本地验证物料（探针工程/基线快照/日志），不入库、原地保留
-.verify/
+.DS_Store
+Thumbs.db

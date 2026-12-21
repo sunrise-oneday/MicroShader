@@ -66,8 +66,7 @@ $env:MICROSHADER_UNITY_PROJECT = '<你的 Unity 工程根>'
   之后对这个 exe **静默拒绝创建目录**。症状：凡是建目录的用例（`VfsSandbox` 系、`Bridge.*`、
   `Platform.*`、`Dump` 等）集体报 `UnauthorizedAccessException`，且换 TEMP、换盘、换 shell 都无效
   ——拒绝跟随 exe 而不是路径，同机 PowerShell 里同样的 `Directory.CreateDirectory` 却正常。
-  处置：把仓库目录加进杀软信任区；或改变文件身份绕行——把 bin 输出复制到别处、改名 exe 再跑
-  （`probes/run-selftest-avsafe.ps1` 封装了这个跑法，每次随机名避免再次被标记）。
+  处置：把仓库目录加进杀软信任区；或改变文件身份绕行——把 bin 输出复制到别处、改名 exe 再跑。
 
 ## 提交规范
 
@@ -95,9 +94,7 @@ $env:MICROSHADER_UNITY_PROJECT = '<你的 Unity 工程根>'
 查证类结论（尤其是**负面结论**）要留下可复跑的凭据。按性质走三个去处，不要新建目录：
 
 - **缺陷调查与现场证据**：不单独留目录，随提交进 Git 历史（用 `git log` / `git show` 就能追溯当时的过程与数据）。
-- **可复跑的探针脚本、基准台**：放 `probes/`。默认被 `.gitignore` 忽略；确实要入库的，
-  在 `.gitignore` 给它加一条 `!probes/<名字>.mjs` 例外（现在的入库探针都是这么处理的，例子见 `probes/probe.mjs`）。
-- **一次性辅助脚本**（不进构建、不被 `scripts/` 调用）：放 [`tools/`](tools/README.md)。
+- **可复跑的探针脚本、基准台**：整理成能复跑的脚本与一份读数后再随提交入库；一次性脚本不参与构建。
 
 四条规矩，都对应真实踩坑：
 
