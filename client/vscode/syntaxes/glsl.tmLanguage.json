@@ -1,0 +1,181 @@
+{
+  "name": "GLSL",
+  "scopeName": "source.glsl",
+  "fileTypes": [
+    "glsl"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#preprocessor"
+    },
+    {
+      "include": "#iChannel-directive"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#shadertoy-names"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.glsl",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.double-slash.glsl",
+          "begin": "//",
+          "end": "$"
+        }
+      ]
+    },
+    "iChannel-directive": {
+      "patterns": [
+        {
+          "match": "^\\s*(#)\\s*(iChannel[0-3])\\b\\s*(\"[^\"]*\")",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.glsl" },
+            "2": { "name": "keyword.control.directive.ichannel.glsl" },
+            "3": { "name": "string.quoted.double.ichannel.glsl" }
+          }
+        },
+        {
+          "match": "^\\s*(#)\\s*(iChannel[^\\s\"]*)(.*)$",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.glsl" },
+            "2": { "name": "keyword.control.directive.ichannel.glsl" },
+            "3": { "name": "string.unquoted.ichannel.glsl" }
+          }
+        }
+      ]
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "match": "^\\s*(#)\\s*(version|define|undef|if|ifdef|ifndef|else|elif|endif|line|error|extension|pragma)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.glsl" },
+            "2": { "name": "keyword.control.directive.glsl" }
+          }
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.glsl",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.glsl",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "shadertoy-names": {
+      "patterns": [
+        {
+          "name": "support.function.shadertoy.entry.glsl",
+          "match": "\\b(mainImage|mainSound)\\b"
+        },
+        {
+          "name": "variable.language.shadertoy.glsl",
+          "match": "\\b(iResolution|iTime|iTimeDelta|iFrame|iMouse|iDate|iSampleRate|iChannelResolution)\\b"
+        },
+        {
+          "name": "variable.language.shadertoy.channel.glsl",
+          "match": "\\b(iChannel[0-9])\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.glsl",
+          "match": "\\b(void|bool|int|uint|float|double|vec2|vec3|vec4|bvec2|bvec3|bvec4|ivec2|ivec3|ivec4|uvec2|uvec3|uvec4|dvec2|dvec3|dvec4|mat2|mat3|mat4|mat2x2|mat2x3|mat2x4|mat3x2|mat3x3|mat3x4|mat4x2|mat4x3|mat4x4)\\b"
+        },
+        {
+          "name": "storage.type.sampler.glsl",
+          "match": "\\b(sampler2D|sampler3D|samplerCube|sampler2DShadow|samplerCubeShadow|sampler2DArray|sampler2DArrayShadow|samplerCubeArray|isampler2D|isampler3D|isamplerCube|usampler2D|usampler3D|usamplerCube|image2D|image3D|imageCube|iimage2D|uimage2D|atomic_uint)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.glsl",
+          "match": "\\b(if|else|for|while|do|switch|case|default|break|continue|return|discard|struct)\b"
+        },
+        {
+          "name": "keyword.modifier.glsl",
+          "match": "\\b(uniform|const|in|out|inout|layout|precision|highp|mediump|lowp|attribute|varying|invariant|flat|smooth|noperspective|centroid|coherent|restrict|readonly|writeonly|subroutine|shared|buffer|common|partition|active)\b"
+        },
+        {
+          "name": "constant.language.glsl",
+          "match": "\\b(true|false)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.glsl",
+          "match": "\\b(abs|acos|all|any|asin|atan|ceil|clamp|cos|cosh|cross|dFdx|dFdy|distance|dot|equal|exp|exp2|faceforward|floor|fract|fwidth|greaterThan|greaterThanEqual|inverse|inversesqrt|isinf|isnan|length|lessThan|lessThanEqual|log|log2|matrixCompMult|max|min|mix|mod|normalize|not|notEqual|pow|radians|reflect|refract|round|sign|sin|sinh|smoothstep|sqrt|step|tan|tanh|texelFetch|texture|textureGrad|textureLod|textureProj|textureSize|transpose|trunc|determinant|outerProduct)\\b"
+        },
+        {
+          "name": "variable.language.glsl",
+          "match": "\\b(gl_FragCoord|gl_FragColor|gl_FragData|gl_Position|gl_PointCoord|gl_PointSize|gl_VertexID|gl_InstanceID|gl_FrontFacing|gl_FragDepth|gl_NumWorkGroups|gl_WorkGroupID|gl_LocalInvocationID|gl_GlobalInvocationID|gl_LocalInvocationIndex)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.glsl",
+          "match": "\\b0[xX][0-9a-fA-F]+[uU]?\\b"
+        },
+        {
+          "name": "constant.numeric.float.glsl",
+          "match": "\\b([0-9]+\\.[0-9]*|\\.[0-9]+)([eE][+-]?[0-9]+)?([fFlL]|lf|LF)?\\b"
+        },
+        {
+          "name": "constant.numeric.integer.glsl",
+          "match": "\\b[0-9]+([uU]|[lL]|ul|UL|uL|Ul)?\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.glsl",
+          "match": "(\\+\\+|--|<<=|>>=|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|<=|>=|==|!=|&&|\\|\\||\\+|-|\\*|/|%|&|\\||\\^|~|!|\\?|:|=|<|>)"
+        }
+      ]
+    }
+  }
+}
